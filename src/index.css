@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bois sombre — base brune/acajou */
+  --color-wood-50: #f8f4ef;
+  --color-wood-100: #ede1d4;
+  --color-wood-200: #d9c2a8;
+  --color-wood-300: #c19f78;
+  --color-wood-400: #a87c54;
+  --color-wood-500: #8c6240;
+  --color-wood-600: #704c34;
+  --color-wood-700: #573a29;
+  --color-wood-800: #3e291d;
+  --color-wood-900: #2a1b13;
+  --color-wood-950: #19100a;
+
+  /* Ambre — accent doré chaleureux */
+  --color-amber-50: #fdf8ec;
+  --color-amber-100: #faecc6;
+  --color-amber-200: #f4d68d;
+  --color-amber-300: #edbc56;
+  --color-amber-400: #e5a431;
+  --color-amber-500: #d6891f;
+  --color-amber-600: #b16c19;
+  --color-amber-700: #8c531b;
+  --color-amber-800: #71431c;
+  --color-amber-900: #5e391c;
+  --color-amber-950: #361d0d;
+
+  /* Opale — touche claire, nacrée, fraîche */
+  --color-opal-50: #f6fbfa;
+  --color-opal-100: #e6f3f0;
+  --color-opal-200: #cce5df;
+  --color-opal-300: #a9d0c8;
+  --color-opal-400: #80b3a9;
+  --color-opal-500: #5e958b;
+  --color-opal-600: #487871;
+  --color-opal-700: #3c615c;
+  --color-opal-800: #344f4c;
+  --color-opal-900: #2e4441;
+  --color-opal-950: #182725;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-serif: "Cormorant Garamond", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-wood-950 text-wood-100 font-sans antialiased;
+  }
+
+  /* Supprime le délai de ~300 ms au tap et le double-tap-zoom involontaire sur les éléments interactifs */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    @apply bg-amber-400/30 text-amber-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-wood-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-wood-700 rounded-full;
+    border: 2px solid var(--color-wood-950);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-amber-700;
+  }
+}
+
+@layer components {
+  .text-gradient-amber {
+    @apply bg-gradient-to-r from-amber-300 via-amber-400 to-opal-300 bg-clip-text text-transparent;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-400 font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-7 py-3.5 text-sm font-semibold uppercase tracking-widest text-wood-950 transition-all duration-300 hover:bg-amber-300 hover:shadow-lg hover:shadow-amber-500/30 active:scale-[0.97];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-opal-200/40 bg-white/5 px-7 py-3.5 text-sm font-semibold uppercase tracking-widest text-opal-100 backdrop-blur-sm transition-all duration-300 hover:border-amber-300/60 hover:bg-white/10 hover:text-amber-200 active:scale-[0.97];
+  }
+
+  .container-padded {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
